@@ -627,3 +627,65 @@ body.presentation figcaption {
   display: none;
 }
 /*End presentation*/
+
+/* AI coach prompts (work/students templates) */
+details.ai-coach {
+  border: 2px solid var(--theme-link);
+  border-radius: 8px;
+  margin: 2.5rem 0;
+  padding: 0 1rem;
+}
+
+details.ai-coach > summary {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.15rem;
+  padding: 0.9rem 0;
+  color: var(--theme-link);
+  list-style-position: inside;
+}
+
+details.ai-coach > summary:hover,
+details.ai-coach > summary:focus-visible {
+  text-decoration: underline;
+}
+
+details.ai-coach[open] {
+  padding-bottom: 0.5rem;
+}
+
+/* Copy button on code blocks */
+.copy-wrap {
+  position: relative;
+}
+
+.copy-wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0.5rem 0 1rem;
+  padding: 2.5rem 1rem 1rem;
+  background-color: rgba(127, 127, 127, 0.08);
+  border-radius: 6px;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--theme-link);
+  border-radius: 4px;
+  background: var(--theme-background);
+  color: var(--theme-link);
+  cursor: pointer;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  background: var(--theme-link);
+  color: var(--theme-background);
+}

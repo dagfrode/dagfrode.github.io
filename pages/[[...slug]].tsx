@@ -159,6 +159,32 @@ export default function Page({
     document.documentElement.classList.add(mode);
   }, [mode]);
 
+  useEffect(() => {
+    const blocks = document.querySelectorAll<HTMLPreElement>("main pre");
+    blocks.forEach((pre) => {
+      if (pre.parentElement?.classList.contains("copy-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "copy-wrap";
+      pre.parentNode?.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "copy-btn";
+      button.textContent = "Copy";
+      button.setAttribute("aria-label", "Copy to clipboard");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          button.textContent = "Copied!";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        setTimeout(() => (button.textContent = "Copy"), 2000);
+      });
+      wrap.appendChild(button);
+    });
+  }, [content]);
+
   const router = useRouter();
   const slug = router.query.slug;
   const isHome = !slug;
